@@ -1,0 +1,4 @@
+**/.env
+**/.env.*
+
+k8s/01-secret.yaml

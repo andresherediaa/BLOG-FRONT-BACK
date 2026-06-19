@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: realworld-ingress
+  namespace: realworld
+spec:
+  ingressClassName: nginx
+  rules:
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: realworld-api
+                port:
+                  number: 4001
+          - path: /realworld
+            pathType: Prefix
+            backend:
+              service:
+                name: realworld-web
+                port:
+                  number: 80
